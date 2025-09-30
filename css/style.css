@@ -1,0 +1,1132 @@
+/* Paleta e variáveis customizadas */
+:root {
+    --primary: #6366f1;
+    --accent: #f43f5e;
+    --bg: #f8f9fa;
+    --card: #fff;
+    --text: #232136;
+    --border: #e0e0e0;
+    --radius: 14px;
+    --shadow: 0 2px 16px rgba(99,102,241,0.07);
+    --shadow-hover: 0 6px 24px rgba(99,102,241,0.13);
+    --input-bg: #f7f8fa;
+    --input-focus: #f0f4ff;
+    --success: #22c55e;
+    --warning: #ffb300;
+    --danger: #f43f5e;
+}
+body.dark {
+    --primary: #818cf8;
+    --accent: #fb7185;
+    --bg: #232136;
+    --card: #2a273f;
+    --text: #f3f4f6;
+    --border: #393552;
+    --input-bg: #23223a;
+    --input-focus: #2a2a4a;
+    --success: #22d3ee;
+    --warning: #facc15;
+    --danger: #fb7185;
+}
+body.dark input,
+body.dark select,
+body.dark textarea {
+    color: var(--text) !important;
+    background: var(--input-bg) !important;
+    border-color: var(--border) !important;
+    /* Garante contraste e visibilidade */
+    caret-color: var(--primary);
+}
+
+body.dark input::placeholder,
+body.dark textarea::placeholder {
+    color: #bdbdbd !important;
+    opacity: 1;
+}
+body.dark .card,
+body.dark .kanban-col,
+body.dark .modal-content {
+    background: var(--card);
+    color: var(--text);
+}
+body.dark .navbar,
+body.dark .dropdown-menu {
+    background: var(--card) !important;
+}
+body.dark .dropdown-menu .dropdown-item {
+    color: var(--text);
+}
+body.dark .dropdown-menu .dropdown-item:hover {
+    background: var(--primary);
+    color: #fff;
+}
+body.theme-green {
+    --primary: #22c55e;
+    --accent: #16a34a;
+}
+body.theme-red {
+    --primary: #f43f5e;
+    --accent: #b91c1c;
+}
+body.theme-blue {
+    --primary: #7ecbff;
+    --accent: #a5b4fc;
+    --bg: #eaf6fb;
+    --card: #dbeafe;
+    --text: #23304a;
+    --border: #b6d4f7;
+    --input-bg: #f0f9ff;
+    --input-focus: #bae6fd;
+    --success: #38bdf8;
+    --warning: #facc15;
+    --danger: #fb7185;
+}
+
+/* Base */
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Segoe UI', Arial, sans-serif;
+    min-height: 100vh;
+    transition: background 0.3s, color 0.3s;
+}
+a {
+    color: var(--primary);
+    text-decoration: none;
+    transition: color 0.2s;
+}
+a:hover {
+    color: var(--accent);
+    /* text-decoration: underline; */
+}
+
+/* Navbar */
+.navbar {
+    border-radius: 0 0 var(--radius) var(--radius);
+    box-shadow: var(--shadow);
+    background: var(--card) !important;
+    transition: background 0.3s;
+}
+.navbar .navbar-brand {
+    font-size: 1.5rem;
+    letter-spacing: 1px;
+    color: var(--primary) !important;
+}
+.navbar .nav-link.active, .navbar .nav-link:hover {
+    background: var(--primary);
+    color: #fff !important;
+    border-radius: var(--radius);
+    transition: background 0.2s;
+}
+#toggle-theme {
+    font-size: 1.2rem;
+    transition: background 0.2s, color 0.2s;
+    border-radius: 50%;
+    border: none;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+#toggle-theme:hover {
+    background: var(--input-focus);
+    color: var(--primary);
+}
+
+/* Navbar padrão */
+.navbar-theme.bg-primary {
+    background: linear-gradient(90deg, #38bdf8 0%, #6366f1 100%) !important;
+}
+.navbar-theme.bg-dark {
+    background: linear-gradient(90deg, #23272f 0%, #3a3f4b 100%) !important;
+}
+.navbar-theme.bg-success {
+    background: linear-gradient(90deg, #22c55e 0%, #16a34a 100%) !important;
+}
+.navbar-theme.bg-danger {
+    background: linear-gradient(90deg, #f87171 0%, #ef4444 100%) !important;
+}
+.navbar-theme.bg-info {
+    background: linear-gradient(90deg, #60a5fa 0%, #a5b4fc 100%) !important;
+}
+
+/* Navbar mais clara e visível no tema escuro */
+body.dark .navbar-theme.bg-dark,
+body.dark .navbar,
+body.dark .navbar-theme {
+    background: #2d2e44 !important; /* tom mais claro que o fundo do body.dark */
+    box-shadow: 0 2px 16px #0004;
+}
+
+body.dark .navbar .navbar-brand,
+body.dark .navbar .nav-link {
+    color: #fff !important;
+}
+
+body.dark .navbar .nav-link.active,
+body.dark .navbar .nav-link:hover {
+    background: #6366f1 !important;
+    color: #fff !important;
+}
+
+body.dark .navbar-toggler-icon {
+    background-image: url("data:image/svg+xml;charset=utf8,%3Csvg viewBox='0 0 30 30' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath stroke='rgba%28255,255,255,1%29' stroke-width='2' stroke-linecap='round' stroke-miterlimit='10' d='M4 7h22M4 15h22M4 23h22'/%3E%3C/svg%3E");
+}
+
+/* Dashboard Cards */
+.card {
+    border: none;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    background: var(--card);
+    transition: box-shadow 0.25s, background 0.25s, transform 0.15s;
+    cursor: pointer;
+}
+.card:hover {
+    box-shadow: var(--shadow-hover);
+    transform: translateY(-2px) scale(1.01);
+}
+.card .fs-2 {
+    font-size: 2.2rem !important;
+    filter: drop-shadow(0 2px 8px var(--primary)22);
+}
+.card .fw-bold {
+    font-size: 2.1rem;
+    color: var(--primary);
+    letter-spacing: 1px;
+}
+.card-title {
+    color: var(--primary);
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+/* Filtros e busca */
+#filters-form .form-label {
+    font-weight: 500;
+    color: var(--primary);
+}
+#filters-form .form-control, #filters-form .form-select {
+    border-radius: var(--radius);
+    border: 1.5px solid var(--border);
+    background: var(--input-bg);
+    transition: border 0.2s, box-shadow 0.2s, background 0.2s;
+}
+#filters-form .form-control:focus, #filters-form .form-select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 2px var(--primary)33;
+    background: var(--input-focus);
+    outline: none;
+}
+
+/* Formulário de tarefa */
+#task-form .form-label {
+    font-weight: 500;
+    color: var(--primary);
+}
+#task-form .form-control, #task-form .form-select {
+    border-radius: var(--radius);
+    border: 1.5px solid var(--border);
+    background: var(--input-bg);
+    transition: border 0.2s, box-shadow 0.2s, background 0.2s;
+}
+#task-form .form-control:focus, #task-form .form-select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 2px var(--primary)33;
+    background: var(--input-focus);
+    outline: none;
+}
+#task-form button[type="submit"] {
+    border-radius: var(--radius);
+    font-weight: 600;
+    background: var(--primary);
+    border: none;
+    transition: background 0.2s, box-shadow 0.2s, transform 0.1s;
+    box-shadow: 0 2px 8px #6366f122;
+    letter-spacing: 1px;
+}
+#task-form button[type="submit"]:hover {
+    background: var(--accent);
+    box-shadow: 0 4px 16px #f43f5e22;
+    transform: translateY(-2px) scale(1.01);
+}
+
+/* Lista de tarefas */
+#task-list {
+    margin-top: 24px;
+}
+#task-list .list-group-item {
+    border: none;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    background: var(--card);
+    margin-bottom: 16px;
+    padding: 20px 18px 16px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    position: relative;
+    border-left: 6px solid var(--primary);
+    animation: fadeInUp 0.4s;
+    transition: box-shadow 0.2s, background 0.2s, border-color 0.2s;
+}
+#task-list .list-group-item:hover {
+    box-shadow: var(--shadow-hover);
+    background: var(--input-focus);
+}
+#task-list .list-group-item[data-priority="alta"] { border-left-color: var(--danger); }
+#task-list .list-group-item[data-priority="media"] { border-left-color: var(--warning); }
+#task-list .list-group-item[data-priority="baixa"] { border-left-color: var(--success); }
+#task-list .list-group-item.completed {
+    opacity: 0.7;
+    text-decoration: line-through;
+    background: #e0e7ef33;
+}
+#task-list .badge-category {
+    background: #38bdf8 !important; /* azul claro */
+    color: #fff !important;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    border-radius: 12px;
+    padding: 2px 12px;
+    font-size: 0.85em;
+    margin-right: 8px;
+    margin-bottom: 4px;
+    transition: background 0.2s;
+}
+#task-list .priority {
+    font-size: 0.85em;
+    font-weight: bold;
+    margin-left: 0;
+    padding: 2px 10px 2px 8px;
+    border-radius: 8px;
+    color: #fff;
+    box-shadow: 0 0 8px #0001;
+    vertical-align: middle;
+    display: inline-block;
+    position: relative;
+}
+#task-list .priority::before {
+    content: "⚡";
+    margin-right: 4px;
+}
+#task-list .list-group-item[data-priority="alta"] .priority { background: var(--danger); }
+#task-list .list-group-item[data-priority="media"] .priority { background: var(--warning); color: #222; }
+#task-list .list-group-item[data-priority="media"] .priority::before { content: "⏫"; }
+#task-list .list-group-item[data-priority="baixa"] .priority { background: var(--success); }
+#task-list .list-group-item[data-priority="baixa"] .priority::before { content: "⬇️"; }
+#task-list .due-date {
+    font-size: 0.85em;
+    color: #888;
+    margin-left: 8px;
+}
+#task-list .actions {
+    margin-top: 10px;
+    display: flex;
+    gap: 8px;
+}
+#task-list button {
+    margin: 0;
+    padding: 6px 14px;
+    border-radius: var(--radius);
+    border: none;
+    background: var(--primary);
+    color: #fff;
+    cursor: pointer;
+    font-size: 0.98em;
+    transition: background 0.2s, filter 0.2s, transform 0.1s;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    box-shadow: 0 1px 4px #6366f122;
+}
+#task-list button.edit-btn { background: #00bcd4; }
+#task-list button.delete-btn { background: var(--accent); }
+#task-list button:hover { filter: brightness(1.1); transform: scale(1.05);}
+#task-list button:active { transform: scale(0.98);}
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px);}
+    to { opacity: 1; transform: none;}
+}
+
+/* Corrige espaçamento dos botões de ação no mobile */
+.actions .btn {
+    min-width: 40px;
+    margin-bottom: 4px;
+}
+@media (max-width: 600px) {
+    input, button, select {
+        font-size: 1.1rem !important;
+        min-height: 44px;
+    }
+}
+
+/* Subtarefas */
+.subtasks {
+    margin-top: 8px;
+    margin-bottom: 0;
+    padding-left: 0;
+}
+.subtasks li {
+    font-size: 0.97em;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 2px;
+    transition: color 0.2s;
+}
+.subtasks input[type="checkbox"] {
+    accent-color: var(--primary);
+    width: 1.1em;
+    height: 1.1em;
+    margin-right: 4px;
+}
+.subtasks li input:checked + span {
+    color: #aaa;
+    text-decoration: line-through;
+}
+
+/* Kanban */
+.kanban-col {
+    min-height: 300px;
+    background: var(--card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+    transition: background 0.2s, box-shadow 0.2s;
+}
+.kanban-col h6 {
+    color: var(--primary);
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+/* Toast */
+.toast {
+    min-width: 220px;
+    max-width: 420px;
+    border-radius: var(--radius);
+    display: flex;
+    align-items: center;
+    padding: 10px 18px;
+}
+.toast .toast-body {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-weight: 600;
+    font-size: 1.1em;
+    width: 100%;
+    display: block;
+    padding: 0;
+    margin: 0;
+}
+.toast.success { background: var(--success);}
+.toast.error { background: var(--danger);}
+.toast.info { background: var(--primary);}
+.toast.success::before,
+.toast.error::before,
+.toast.info::before {
+    content: none;
+}
+
+/* Modal */
+.modal-dialog {
+    max-width: 95vw;
+    margin: 1.75rem auto;
+}
+.modal-content {
+    border-radius: 1rem;
+    box-shadow: var(--shadow);
+    background: var(--card);
+    color: var(--text);
+    transition: background 0.2s, color 0.2s;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    margin: 32px 0 16px 0;
+    color: #888;
+}
+
+/* Microinterações e acessibilidade */
+input:focus, select:focus, textarea:focus, button:focus {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 2px var(--primary)33;
+    border-color: var(--primary);
+}
+
+/* Animação de remoção de tarefa */
+@keyframes fadeOutLeft {
+    to { opacity: 0; transform: translateX(-40px) scale(0.95);}
+}
+#task-list .removing {
+    animation: fadeOutLeft 0.3s forwards;
+}
+
+/* Responsividade */
+@media (max-width: 700px) {
+    .container, .card {
+        max-width: 100vw !important;
+        width: 100% !important;
+    }
+    .navbar .container {
+        padding-left: 8px;
+        padding-right: 8px;
+    }
+    .card .fw-bold {
+        font-size: 1.4rem;
+    }
+    #filters-form .col-md-4, #filters-form .col-md-3, #filters-form .col-md-2 {
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+    #task-form .col-md-5, #task-form .col-md-3, #task-form .col-md-2 {
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+    #task-form .text-end {
+        text-align: left !important;
+    }
+    #task-list .list-group-item {
+        padding: 14px 8px 12px 8px;
+    }
+    #task-list .badge-category, #task-list .priority {
+        font-size: 0.95em;
+        padding: 2px 8px;
+    }
+    .kanban-col {
+        min-height: 180px;
+        padding: 8px;
+    }
+    .tooltip {
+        display: none !important;
+    }
+}
+#task-list .list-group-item > div:first-child {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+#task-list .badge-category {
+    margin-bottom: 0;
+}
+
+#task-list .priority {
+    margin-left: 0;
+}
+body.dark #task-list .fw-semibold {
+    color: #fff !important;
+}
+body.dark #task-list .priority {
+    color: #fff !important;
+}
+body.dark #task-list .badge-category {
+    color: #fff !important;
+}
+body.dark #task-list .badge-category {
+    background: #0ea5e9 !important;
+    color: #fff !important;
+}
+body.dark .card-title,
+body.dark .fw-bold {
+    color: #8faaff !important;
+}
+
+/* Deixa o .text-muted claro quando o body estiver com tema escuro */
+body.dark .text-muted {
+    color: #e0e0e0 !important;
+}
+
+/* Animações para gamificação */
+@keyframes slideInRight {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes bounce {
+    0%, 20%, 60%, 100% {
+        transform: translate(-50%, -50%) translateY(0);
+    }
+    40% {
+        transform: translate(-50%, -50%) translateY(-20px);
+    }
+    80% {
+        transform: translate(-50%, -50%) translateY(-10px);
+    }
+}
+
+@keyframes glow {
+    0% {
+        box-shadow: 0 0 5px var(--primary);
+    }
+    50% {
+        box-shadow: 0 0 20px var(--primary), 0 0 30px var(--primary);
+    }
+    100% {
+        box-shadow: 0 0 5px var(--primary);
+    }
+}
+
+/* Efeitos hover melhorados */
+.card:hover {
+    animation: glow 2s infinite;
+}
+
+/* Transições suaves para todos os elementos */
+* {
+    transition: all 0.3s ease;
+}
+
+/* Efeito de carregamento */
+.loading {
+    position: relative;
+    overflow: hidden;
+}
+
+.loading::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+    animation: loading 1.5s infinite;
+}
+
+@keyframes loading {
+    0% {
+        left: -100%;
+    }
+    100% {
+        left: 100%;
+    }
+}
+
+/* Melhorias visuais para botões */
+.btn {
+    position: relative;
+    overflow: hidden;
+}
+
+.btn::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: rgba(255,255,255,0.3);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.btn:hover::before {
+    width: 300px;
+    height: 300px;
+}
+
+/* Efeito de pulsação para elementos importantes */
+.pulse-effect {
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* ===================== */
+/* RESPONSIVIDADE AVANÇADA */
+/* ===================== */
+
+/* Extra Small devices (320px - 575px) */
+@media (max-width: 575.98px) {
+    .container {
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+    
+    .navbar-brand .fs-3 {
+        font-size: 1.2rem !important;
+        letter-spacing: 0.5px !important;
+    }
+    
+    .navbar-nav {
+        gap: 0.25rem !important;
+    }
+    
+    .nav-link {
+        padding: 0.375rem 0.75rem !important;
+        font-size: 0.875rem;
+    }
+    
+    .card {
+        margin-bottom: 1rem;
+    }
+    
+    .btn {
+        padding: 0.375rem 0.75rem;
+        font-size: 0.875rem;
+    }
+    
+    .btn-lg {
+        padding: 0.5rem 1rem;
+        font-size: 1rem;
+    }
+    
+    .form-control, .form-select {
+        font-size: 0.875rem;
+    }
+    
+    .table-responsive {
+        font-size: 0.875rem;
+    }
+    
+    .modal-dialog {
+        margin: 0.5rem;
+    }
+    
+    .list-group-item {
+        padding: 0.75rem 0.5rem;
+    }
+    
+    .badge {
+        font-size: 0.75rem;
+    }
+    
+    .fs-1 { font-size: 1.75rem !important; }
+    .fs-2 { font-size: 1.5rem !important; }
+    .fs-3 { font-size: 1.25rem !important; }
+    .fs-4 { font-size: 1.1rem !important; }
+    .fs-5 { font-size: 1rem !important; }
+}
+
+/* Small devices (576px - 767px) */
+@media (min-width: 576px) and (max-width: 767.98px) {
+    .navbar-brand .fs-3 {
+        font-size: 1.5rem !important;
+    }
+    
+    .container {
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+}
+
+/* Medium devices (768px - 991px) */
+@media (min-width: 768px) and (max-width: 991.98px) {
+    .navbar-nav {
+        gap: 0.5rem !important;
+    }
+}
+
+/* Melhorias para telas muito pequenas (320px) */
+@media (max-width: 320px) {
+    .container {
+        padding-left: 5px;
+        padding-right: 5px;
+        max-width: 100%;
+    }
+    
+    .navbar-brand {
+        font-size: 0.85rem;
+    }
+    
+    .navbar-brand .fs-3 {
+        font-size: 0.9rem !important;
+        letter-spacing: 0px !important;
+    }
+    
+    .navbar-brand i {
+        font-size: 1.2rem !important;
+    }
+    
+    .nav-link {
+        padding: 0.2rem 0.4rem !important;
+        font-size: 0.75rem;
+    }
+    
+    .btn {
+        padding: 0.2rem 0.4rem;
+        font-size: 0.75rem;
+        min-height: 28px;
+    }
+    
+    .btn-lg {
+        padding: 0.3rem 0.6rem;
+        font-size: 0.8rem;
+    }
+    
+    .card-body {
+        padding: 0.5rem;
+    }
+    
+    .form-control, .form-select {
+        font-size: 0.75rem;
+        padding: 0.2rem 0.4rem;
+        min-height: 28px;
+    }
+    
+    .form-label {
+        font-size: 0.75rem;
+        margin-bottom: 0.25rem;
+    }
+    
+    .modal-dialog {
+        margin: 0.2rem;
+        max-width: calc(100% - 0.4rem);
+    }
+    
+    .list-group-item {
+        padding: 0.4rem 0.2rem;
+        font-size: 0.8rem;
+    }
+    
+    .row {
+        margin-left: -3px;
+        margin-right: -3px;
+    }
+    
+    .col, [class*="col-"] {
+        padding-left: 3px;
+        padding-right: 3px;
+    }
+    
+    .gap-2 {
+        gap: 0.2rem !important;
+    }
+    
+    .gap-3 {
+        gap: 0.3rem !important;
+    }
+    
+    .gap-4 {
+        gap: 0.4rem !important;
+    }
+    
+    .p-3 {
+        padding: 0.5rem !important;
+    }
+    
+    .p-4 {
+        padding: 0.75rem !important;
+    }
+    
+    .p-5 {
+        padding: 1rem !important;
+    }
+    
+    .py-4 {
+        padding-top: 0.75rem !important;
+        padding-bottom: 0.75rem !important;
+    }
+    
+    .py-5 {
+        padding-top: 1rem !important;
+        padding-bottom: 1rem !important;
+    }
+    
+    .mb-3 {
+        margin-bottom: 0.5rem !important;
+    }
+    
+    .mb-4 {
+        margin-bottom: 0.75rem !important;
+    }
+    
+    .mb-5 {
+        margin-bottom: 1rem !important;
+    }
+    
+    .mt-5 {
+        margin-top: 1rem !important;
+    }
+    
+    /* Ajustes específicos para elementos */
+    .fs-1 { font-size: 1.5rem !important; }
+    .fs-2 { font-size: 1.25rem !important; }
+    .fs-3 { font-size: 1rem !important; }
+    .fs-4 { font-size: 0.9rem !important; }
+    .fs-5 { font-size: 0.8rem !important; }
+    
+    .card-title {
+        font-size: 0.9rem;
+    }
+    
+    .badge {
+        font-size: 0.65rem;
+        padding: 0.2rem 0.4rem;
+    }
+    
+    .table {
+        font-size: 0.75rem;
+    }
+    
+    .navbar-toggler {
+        padding: 0.2rem 0.4rem;
+        font-size: 0.8rem;
+    }
+    
+    /* Formulários específicos */
+    .task-form .row {
+        gap: 0.3rem;
+    }
+    
+    .task-form .col-md-5,
+    .task-form .col-md-3,
+    .task-form .col-md-2 {
+        margin-bottom: 0.5rem;
+    }
+    
+    /* Dashboard específico */
+    .chart-container {
+        height: 200px !important;
+    }
+    
+    /* Gamificação específica */
+    .achievement-badge {
+        font-size: 0.7rem;
+    }
+    
+    /* Analytics específico */
+    .metric-card h2 {
+        font-size: 1.5rem;
+    }
+    
+    .insight-text {
+        font-size: 0.8rem;
+    }
+}
+
+/* Ajustes para elementos específicos */
+@media (max-width: 575.98px) {
+    /* Gamificação */
+    .achievement-card {
+        margin-bottom: 1rem;
+    }
+    
+    /* Analytics */
+    .insight-card {
+        margin-bottom: 1rem;
+    }
+    
+    /* Pomodoro - regras removidas, agora estão no pomodoro.html */
+    
+    /* Dashboard */
+    .chart-container {
+        height: 250px !important;
+    }
+    
+    /* Floating stats */
+    .floating-stats {
+        position: static !important;
+        margin-top: 1rem;
+    }
+}
+
+/* Ajustes específicos para 320px */
+@media (max-width: 320px) {
+    /* Regras do Pomodoro removidas - agora estão no pomodoro.html */
+    
+    /* Dashboard Cards */
+    .dashboard-card h2 {
+        font-size: 1.5rem;
+    }
+    
+    .dashboard-card h5 {
+        font-size: 0.9rem;
+    }
+    
+    /* Lista de tarefas */
+    .task-item {
+        flex-direction: column;
+        align-items: stretch !important;
+    }
+    
+    .task-actions {
+        margin-top: 0.5rem;
+        justify-content: center;
+    }
+    
+    .task-actions .btn {
+        flex: 1;
+        max-width: 60px;
+    }
+    
+    /* Modais */
+    .modal-header {
+        padding: 0.5rem;
+    }
+    
+    .modal-body {
+        padding: 0.5rem;
+    }
+    
+    .modal-footer {
+        padding: 0.5rem;
+    }
+    
+    /* Tooltips em telas pequenas */
+    .tooltip {
+        display: none !important;
+    }
+    
+    /* Ajustes para overflow */
+    body {
+        overflow-x: hidden;
+    }
+    
+    .container-fluid {
+        padding-left: 5px;
+        padding-right: 5px;
+    }
+    
+    /* Tabelas responsivas */
+    .table-responsive {
+        font-size: 0.7rem;
+    }
+    
+    .table th,
+    .table td {
+        padding: 0.3rem;
+    }
+    
+    /* Filtros rápidos */
+    .flex-fill {
+        min-width: 0;
+        word-wrap: break-word;
+    }
+    
+    /* Botões de ação em mobile */
+    .task-actions .btn {
+        min-width: 35px;
+        padding: 0.2rem 0.3rem;
+    }
+    
+    /* Ocultar texto em botões muito pequenos */
+    .btn .d-none.d-sm-inline {
+        display: none !important;
+    }
+    
+    /* Melhorar legibilidade de badges */
+    .badge {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 80px;
+    }
+    
+    /* Ajustar espaçamento de ícones */
+    .bi {
+        margin-right: 0.2rem;
+    }
+    
+    /* Cards de métricas mais compactos */
+    .metric-card .card-body {
+        padding: 0.5rem !important;
+    }
+    
+    .metric-card h3 {
+        font-size: 1.2rem !important;
+    }
+    
+    .metric-card p {
+        font-size: 0.7rem !important;
+    }
+    
+    /* Ajustar altura de inputs */
+    .form-control,
+    .form-select {
+        line-height: 1.2;
+    }
+    
+    /* Melhorar espaçamento em listas */
+    .list-group-item {
+        line-height: 1.3;
+    }
+    
+    /* Ajustar modais para telas muito pequenas */
+    .modal-content {
+        margin: 0.1rem;
+    }
+    
+    .modal-title {
+        font-size: 0.9rem;
+    }
+    
+    /* Otimizar navegação */
+    .navbar-nav .nav-link {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+}
+
+/* Ajustes para navegação mobile */
+@media (max-width: 991.98px) {
+    .navbar-collapse {
+        margin-top: 0.5rem;
+        padding-top: 0.5rem;
+        border-top: 1px solid rgba(255,255,255,0.1);
+    }
+    
+    .navbar-nav {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .nav-item {
+        margin-bottom: 0.25rem;
+    }
+    
+    .nav-link {
+        text-align: center;
+        border-radius: 0.375rem !important;
+    }
+}
+
+/* Melhorias para acessibilidade */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* Ajustes para modo escuro em telas pequenas */
+@media (max-width: 575.98px) {
+    .dark .card {
+        border: 1px solid rgba(255,255,255,0.1);
+    }
+    
+    .dark .list-group-item {
+        border-color: rgba(255,255,255,0.1);
+    }
+    
+    .dark .form-control, .dark .form-select {
+        border-color: rgba(255,255,255,0.2);
+    }
+}

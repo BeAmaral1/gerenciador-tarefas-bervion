@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Gamificação - Gerenciador de Tarefas</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <style>
+        .achievement-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 15px;
+            transition: transform 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .achievement-card:hover {
+            transform: translateY(-5px);
+        }
+        .achievement-card.locked {
+            background: #6c757d;
+            opacity: 0.7;
+        }
+        .level-progress {
+            background: linear-gradient(90deg, #ff6b6b, #feca57, #48dbfb, #ff9ff3);
+            height: 20px;
+            border-radius: 10px;
+            position: relative;
+            overflow: hidden;
+        }
+        .level-progress::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            background: rgba(255,255,255,0.3);
+            border-radius: 10px;
+            animation: shimmer 2s infinite;
+        }
+        @keyframes shimmer {
+            0% { width: 0%; }
+            50% { width: 100%; }
+            100% { width: 0%; }
+        }
+        .badge-earned {
+            animation: bounce 0.6s ease-in-out;
+        }
+        @keyframes bounce {
+            0%, 20%, 60%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-20px); }
+            80% { transform: translateY(-10px); }
+        }
+    </style>
+</head>
+<body>
+<nav id="main-navbar" class="navbar navbar-expand-lg shadow-sm navbar-theme bg-primary">
+    <div class="container">
+        <a class="navbar-brand fw-bold d-flex align-items-center gap-2 text-white" href="#">
+            <i class="bi bi-trophy" style="font-size:2rem;"></i>
+            <span class="fs-3" style="letter-spacing:1px;">Bervion - Gamificação</span>
+        </a>
+        <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-center" id="navbarNavDropdown">
+            <ul class="navbar-nav mb-2 mb-lg-0 gap-lg-2">
+                <li class="nav-item">
+                    <a class="nav-link px-3 rounded-pill text-white fw-semibold" href="index.html">Tarefas</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link px-3 rounded-pill text-white fw-semibold" href="analytics.html">Analytics</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link px-3 rounded-pill text-white fw-semibold" href="pomodoro.html">Pomodoro</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link px-3 rounded-pill text-white fw-semibold active bg-white bg-opacity-25" href="gamification.html">Gamificação</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<main class="container py-5">
+    <!-- Status do Jogador -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="card border-0 shadow p-4">
+                <div class="row align-items-center">
+                    <div class="col-md-2 text-center">
+                        <div class="position-relative">
+                            <img src="https://via.placeholder.com/100x100/6366f1/ffffff?text=👤" 
+                                 class="rounded-circle" width="100" height="100" alt="Avatar">
+                            <span class="position-absolute bottom-0 end-0 badge bg-primary rounded-pill" id="user-level">Nv. 5</span>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-10">
+                        <h3 class="mb-2">Desenvolvedor Produtivo</h3>
+                        <div class="row g-3">
+                            <div class="col-6 col-md-3">
+                                <div class="text-center">
+                                    <h4 class="text-primary mb-0" id="total-points">2,450</h4>
+                                    <small class="text-muted">Pontos Totais</small>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-3">
+                                <div class="text-center">
+                                    <h4 class="text-success mb-0" id="current-streak">12</h4>
+                                    <small class="text-muted">Dias Consecutivos</small>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6">
+                                <div>
+                                    <div class="d-flex justify-content-between mb-1">
+                                        <small>Progresso para Nível 6</small>
+                                        <small id="level-progress-text">450/500 XP</small>
+                                    </div>
+                                    <div class="level-progress">
+                                        <div class="bg-white h-100 rounded" style="width: 90%" id="level-progress-bar"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Conquistas -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <h3 class="mb-4"><i class="bi bi-award"></i> Conquistas</h3>
+        </div>
+        <div class="col-md-4 mb-3">
+            <div class="achievement-card card h-100 p-3">
+                <div class="text-center">
+                    <i class="bi bi-check-circle fs-1 mb-2"></i>
+                    <h5>Primeira Tarefa</h5>
+                    <p class="small mb-0">Complete sua primeira tarefa</p>
+                    <span class="badge bg-light text-dark mt-2">+10 XP</span>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-3">
+            <div class="achievement-card card h-100 p-3">
+                <div class="text-center">
+                    <i class="bi bi-lightning fs-1 mb-2"></i>
+                    <h5>Velocista</h5>
+                    <p class="small mb-0">Complete 5 tarefas em um dia</p>
+                    <span class="badge bg-light text-dark mt-2">+25 XP</span>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-3">
+            <div class="achievement-card card h-100 p-3 locked">
+                <div class="text-center">
+                    <i class="bi bi-lock fs-1 mb-2"></i>
+                    <h5>Maratonista</h5>
+                    <p class="small mb-0">Mantenha uma sequência de 30 dias</p>
+                    <span class="badge bg-light text-dark mt-2">+100 XP</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Ranking e Desafios -->
+    <div class="row">
+        <div class="col-lg-6">
+            <div class="card border-0 shadow">
+                <div class="card-body">
+                    <h5 class="card-title"><i class="bi bi-trophy"></i> Ranking Semanal</h5>
+                    <div class="list-group list-group-flush">
+                        <div class="list-group-item d-flex justify-content-between align-items-center">
+                            <div class="d-flex align-items-center">
+                                <span class="badge bg-warning rounded-pill me-2">1</span>
+                                <strong>Você</strong>
+                            </div>
+                            <span class="text-primary fw-bold">2,450 pts</span>
+                        </div>
+                        <div class="list-group-item d-flex justify-content-between align-items-center">
+                            <div class="d-flex align-items-center">
+                                <span class="badge bg-secondary rounded-pill me-2">2</span>
+                                Ana Silva
+                            </div>
+                            <span>2,100 pts</span>
+                        </div>
+                        <div class="list-group-item d-flex justify-content-between align-items-center">
+                            <div class="d-flex align-items-center">
+                                <span class="badge bg-secondary rounded-pill me-2">3</span>
+                                João Santos
+                            </div>
+                            <span>1,890 pts</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <div class="card border-0 shadow">
+                <div class="card-body">
+                    <h5 class="card-title"><i class="bi bi-lightning"></i> Desafios Ativos</h5>
+                    <div class="mb-3">
+                        <div class="d-flex justify-content-between mb-1">
+                            <small>Complete 10 tarefas hoje</small>
+                            <small>7/10</small>
+                        </div>
+                        <div class="progress" style="height: 8px;">
+                            <div class="progress-bar bg-success" style="width: 70%"></div>
+                        </div>
+                        <small class="text-muted">Recompensa: +50 XP</small>
+                    </div>
+                    <div class="mb-3">
+                        <div class="d-flex justify-content-between mb-1">
+                            <small>Use o Pomodoro 5 vezes</small>
+                            <small>3/5</small>
+                        </div>
+                        <div class="progress" style="height: 8px;">
+                            <div class="progress-bar bg-info" style="width: 60%"></div>
+                        </div>
+                        <small class="text-muted">Recompensa: +30 XP</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/theme-manager.js"></script>
+<script>
+    // Sistema de Gamificação
+    class GamificationSystem {
+        constructor() {
+            this.userStats = {
+                level: 5,
+                totalPoints: 2450,
+                currentXP: 450,
+                xpToNextLevel: 500,
+                streak: 12,
+                achievements: ['first-task', 'speedster'],
+                weeklyPoints: 2450
+            };
+            this.loadStats();
+            this.updateDisplay();
+        }
+        
+        loadStats() {
+            const saved = localStorage.getItem('gamificationStats');
+            if (saved) {
+                this.userStats = { ...this.userStats, ...JSON.parse(saved) };
+            }
+        }
+        
+        saveStats() {
+            localStorage.setItem('gamificationStats', JSON.stringify(this.userStats));
+        }
+        
+        updateDisplay() {
+            document.getElementById('user-level').textContent = `Nv. ${this.userStats.level}`;
+            document.getElementById('total-points').textContent = this.userStats.totalPoints.toLocaleString();
+            document.getElementById('current-streak').textContent = this.userStats.streak;
+            document.getElementById('level-progress-text').textContent = 
+                `${this.userStats.currentXP}/${this.userStats.xpToNextLevel} XP`;
+            
+            const progressPercent = (this.userStats.currentXP / this.userStats.xpToNextLevel) * 100;
+            document.getElementById('level-progress-bar').style.width = `${progressPercent}%`;
+        }
+        
+        addPoints(points, reason) {
+            this.userStats.totalPoints += points;
+            this.userStats.currentXP += points;
+            
+            // Verifica se subiu de nível
+            if (this.userStats.currentXP >= this.userStats.xpToNextLevel) {
+                this.levelUp();
+            }
+            
+            this.saveStats();
+            this.updateDisplay();
+            this.showPointsNotification(points, reason);
+        }
+        
+        levelUp() {
+            this.userStats.level++;
+            this.userStats.currentXP -= this.userStats.xpToNextLevel;
+            this.userStats.xpToNextLevel = Math.floor(this.userStats.xpToNextLevel * 1.2);
+            
+            this.showLevelUpNotification();
+        }
+        
+        showPointsNotification(points, reason) {
+            // Criar notificação de pontos
+            const notification = document.createElement('div');
+            notification.className = 'alert alert-success position-fixed';
+            notification.style.cssText = 'top: 20px; right: 20px; z-index: 9999; animation: slideIn 0.3s ease;';
+            notification.innerHTML = `<strong>+${points} XP</strong><br><small>${reason}</small>`;
+            
+            document.body.appendChild(notification);
+            setTimeout(() => notification.remove(), 3000);
+        }
+        
+        showLevelUpNotification() {
+            const notification = document.createElement('div');
+            notification.className = 'alert alert-warning position-fixed';
+            notification.style.cssText = 'top: 20px; right: 20px; z-index: 9999; animation: bounce 0.6s ease;';
+            notification.innerHTML = `<strong>🎉 Nível ${this.userStats.level}!</strong><br><small>Parabéns pelo progresso!</small>`;
+            
+            document.body.appendChild(notification);
+            setTimeout(() => notification.remove(), 5000);
+        }
+    }
+    
+    // Aplicar tema
+    function applyTheme(theme) {
+        document.body.classList.remove('dark', 'theme-green', 'theme-red', 'theme-blue');
+        const navbar = document.getElementById('main-navbar');
+        navbar.classList.remove('bg-primary', 'bg-dark', 'bg-success', 'bg-danger', 'bg-info');
+        if (theme === "dark") {
+            document.body.classList.add('dark');
+            navbar.classList.add('bg-dark');
+        } else if (theme === "green") {
+            document.body.classList.add('theme-green');
+            navbar.classList.add('bg-success');
+        } else if (theme === "red") {
+            document.body.classList.add('theme-red');
+            navbar.classList.add('bg-danger');
+        } else if (theme === "blue") {
+            document.body.classList.add('theme-blue');
+            navbar.classList.add('bg-info');
+        } else {
+            navbar.classList.add('bg-primary');
+        }
+    }
+    
+    // Inicialização
+    document.addEventListener('DOMContentLoaded', () => {
+        const savedTheme = localStorage.getItem('theme') || 'default';
+        applyTheme(savedTheme);
+        
+        window.gamificationSystem = new GamificationSystem();
+    });
+</script>
+</body>
+</html>
